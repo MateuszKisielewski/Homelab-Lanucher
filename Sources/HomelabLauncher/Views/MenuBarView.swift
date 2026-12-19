@@ -40,15 +40,15 @@ struct MenuBarView: View {
             Divider().padding(.horizontal, 8)
 
             VStack(spacing: 0) {
-                MenuActionRow(title: "Otwórz okno", systemImage: "square.grid.2x2") {
+                MenuActionRow(title: tr("Open Window", "Otwórz okno"), systemImage: "square.grid.2x2") {
                     dismiss()
                     openWindow(id: WindowID.main)
                     NSApp.activate()
                 }
-                MenuActionRow(title: "Sprawdź teraz", systemImage: "arrow.clockwise") {
+                MenuActionRow(title: tr("Check Now", "Sprawdź teraz"), systemImage: "arrow.clockwise") {
                     model.refresh()
                 }
-                MenuActionRow(title: "Zakończ", systemImage: "power") {
+                MenuActionRow(title: tr("Quit", "Zakończ"), systemImage: "power") {
                     NSApp.terminate(nil)
                 }
             }

@@ -9,7 +9,7 @@ struct SearchField: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 13))
                 .foregroundStyle(.secondary)
-            TextField("Szukaj usługi…", text: $text)
+            TextField(tr("Search services…", "Szukaj usługi…"), text: $text)
                 .textFieldStyle(.plain)
                 .font(.system(size: 14))
                 .focused(isFocused)
@@ -36,7 +36,7 @@ struct CategoryFilterBar: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            FilterChip(title: "Wszystkie", isSelected: selection == nil) { selection = nil }
+            FilterChip(title: tr("All", "Wszystkie"), isSelected: selection == nil) { selection = nil }
             ForEach(categories, id: \.self) { category in
                 FilterChip(title: category, isSelected: selection == category) {
                     selection = category

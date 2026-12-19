@@ -4,8 +4,13 @@ import SwiftUI
 @main
 struct HomelabLauncherApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     @ViewState private var model = AppModel()
     @AppStorage(SettingsKey.showMenuBarExtra) private var showMenuBarExtra = true
+
+    init() {
+        Localizer.shared.applyToSystemMenus()
+    }
 
     var body: some Scene {
         Window("Homelab", id: WindowID.main) {
@@ -62,17 +67,17 @@ struct AppCommands: Commands {
         }
         CommandGroup(after: .newItem) {
             Divider()
-            Button("Eksportuj usługi…") { model.exportServices() }
+            Button(tr("Export Services…", "Eksportuj usługi…")) { model.exportServices() }
                 .keyboardShortcut("e", modifiers: [.command, .shift])
-            Button("Importuj usługi…") { model.importServices() }
+            Button(tr("Import Services…", "Importuj usługi…")) { model.importServices() }
                 .keyboardShortcut("i", modifiers: [.command, .shift])
         }
         CommandGroup(before: .toolbar) {
             AppearancePicker(style: .inline)
             Divider()
         }
-        CommandMenu("Usługi") {
-            Button("Sprawdź teraz") { model.refresh() }
+        CommandMenu(tr("Services", "Usługi")) {
+            Button(tr("Check Now", "Sprawdź teraz")) { model.refresh() }
                 .keyboardShortcut("r")
         }
     }
@@ -83,7 +88,7 @@ private struct NewServiceButton: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("Nowa usługa…") {
+        Button(tr("New Service…", "Nowa usługa…")) {
             openWindow(id: WindowID.main)
             model.editor = .new
         }

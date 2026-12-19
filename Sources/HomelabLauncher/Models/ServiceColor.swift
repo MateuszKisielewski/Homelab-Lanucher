@@ -39,17 +39,17 @@ enum ServiceColor: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var label: String {
         switch self {
-        case .rust:   "Rdzawy"
-        case .red:    "Czerwony"
-        case .orange: "Pomarańczowy"
-        case .amber:  "Bursztynowy"
-        case .green:  "Zielony"
-        case .teal:   "Morski"
-        case .blue:   "Niebieski"
-        case .indigo: "Indygo"
-        case .purple: "Fioletowy"
-        case .pink:   "Różowy"
-        case .gray:   "Szary"
+        case .rust:   tr("Rust", "Rdzawy")
+        case .red:    tr("Red", "Czerwony")
+        case .orange: tr("Orange", "Pomarańczowy")
+        case .amber:  tr("Amber", "Bursztynowy")
+        case .green:  tr("Green", "Zielony")
+        case .teal:   tr("Teal", "Morski")
+        case .blue:   tr("Blue", "Niebieski")
+        case .indigo: tr("Indigo", "Indygo")
+        case .purple: tr("Purple", "Fioletowy")
+        case .pink:   tr("Pink", "Różowy")
+        case .gray:   tr("Gray", "Szary")
         }
     }
 }

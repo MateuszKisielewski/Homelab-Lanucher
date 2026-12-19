@@ -8,6 +8,24 @@
 		<data>
 		g5XxNEoQwu/1wq+xMWTIXO0f4Co=
 		</data>
+		<key>Resources/en.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			G5c5CHs59Y0TzR76Y6UlYDJI/8I=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/pl.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			emw7lGymbddLXKFARZR5eJmnZKQ=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 	</dict>
 	<key>files2</key>
 	<dict>
@@ -17,6 +35,24 @@
 			<data>
 			kUgypYS1ntVjfAdPQ1Vs/nnnSBFozcPEFXYDauqFPj8=
 			</data>
+		</dict>
+		<key>Resources/en.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iVRQl6q5eS07KcI/ODP2+DHNolK2PynuCjC1+6xnO8U=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/pl.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OzW+yUF8pE96sHtI6i3g9r863mTsLidBXOF5GLsZkVc=
+			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 	</dict>
 	<key>rules</key>

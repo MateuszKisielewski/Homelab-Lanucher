@@ -10,9 +10,9 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .system: "Systemowy"
-        case .light: "Jasny"
-        case .dark: "Ciemny"
+        case .system: tr("System", "Systemowy")
+        case .light: tr("Light", "Jasny")
+        case .dark: tr("Dark", "Ciemny")
         }
     }
 
@@ -54,11 +54,11 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
 struct AppearancePicker<Style: PickerStyle>: View {
     @AppStorage(SettingsKey.appearance) private var appearance: AppAppearance = .system
-    var title: String = "Motyw"
+    var title: String?
     let style: Style
 
     var body: some View {
-        Picker(title, selection: Binding(
+        Picker(title ?? tr("Theme", "Motyw"), selection: Binding(
             get: { appearance },
             set: { AppAppearance.current = $0 }
         )) {

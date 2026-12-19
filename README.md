@@ -4,7 +4,7 @@ A native macOS launcher for your homelab, built with SwiftUI (macOS 15+).
 
 It shows your self-hosted services as a grid of tiles. Click a tile to open the service in your browser. A status dot shows whether the service is responding.
 
-> The app's interface is in Polish. UI labels below are given in English, with the Polish name in parentheses.
+> The app is available in English (default) and Polish. Change the language in Settings → General → Language.
 
 ## Features
 
@@ -49,7 +49,7 @@ Notarization (which removes the macOS warning) requires a paid Apple Developer a
 ```
 Sources/HomelabLauncher/
   App/        HomelabLauncherApp (scenes: window, menu bar, settings, commands), AppModel, DockVisibility
-  Models/     Service, ServiceColor, AppAppearance
+  Models/     Service, ServiceColor, AppAppearance, Localization
   Services/   ServiceStore (JSON storage, export/import), StatusMonitor (HTTP/TCP checks)
   Views/      ContentView, ServiceTile, SearchAndFilters, ServiceEditorView, MenuBarView,
               SettingsView, PullToRefresh, RouterGlyph, WindowAccessor, Theme, ViewState
@@ -82,9 +82,13 @@ Services are checked every 30 seconds. To check them right away, scroll up when 
 
 ## Running in the background
 
-Closing the window (red button or ⌘W) removes the app from the Dock, but it keeps running in the menu bar and keeps checking your services. Bring the window back with "Open window" (Otwórz okno) in the menu bar, or by launching the app again. Quit it completely with ⌘Q or "Quit" (Zakończ) in the menu bar.
+Closing the window (red button or ⌘W) removes the app from the Dock, but it keeps running in the menu bar and keeps checking your services. Bring the window back with "Open Window" in the menu bar, or by launching the app again. Quit it completely with ⌘Q or "Quit" in the menu bar.
 
 If the menu bar icon is turned off in Settings, the app stays in the Dock so it never becomes unreachable.
+
+## Language
+
+English is the default. Switch to Polish in Settings → General → Language; the app's own text changes right away, and the standard macOS menus (Edit, Window and so on) follow after a restart. All UI strings are pairs passed to `tr("English", "Polish")` in the source, so adding a phrase means writing both versions in one place.
 
 ## Theme
 

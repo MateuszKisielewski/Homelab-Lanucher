@@ -139,7 +139,7 @@ private struct PullToRefreshModifier: ViewModifier {
         case .refreshing:
             pill {
                 ProgressView().controlSize(.small)
-                Text("Sprawdzam usługi…")
+                Text(tr("Checking services…", "Sprawdzam usługi…"))
             }
             .transition(.opacity.combined(with: .move(edge: .top)))
 
@@ -147,7 +147,7 @@ private struct PullToRefreshModifier: ViewModifier {
             pill {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(Theme.online)
-                Text("Zaktualizowano o \(date.formatted(date: .omitted, time: .standard))")
+                Text(tr("Updated at \(date.formatted(date: .omitted, time: .standard))", "Zaktualizowano o \(date.formatted(date: .omitted, time: .standard))"))
             }
             .transition(.opacity)
 
@@ -156,7 +156,7 @@ private struct PullToRefreshModifier: ViewModifier {
                 pill {
                     Image(systemName: "arrow.clockwise")
                         .rotationEffect(.degrees(progress * 300))
-                    Text("Przewiń dalej w górę, aby odświeżyć")
+                    Text(tr("Keep scrolling up to refresh", "Przewiń dalej w górę, aby odświeżyć"))
                 }
                 .opacity(0.4 + 0.6 * progress)
                 .transition(.opacity)

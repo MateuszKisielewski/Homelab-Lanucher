@@ -30,9 +30,9 @@ struct StatusDot: View {
 
     private var label: String {
         switch status {
-        case .online: "Odpowiada"
-        case .offline: "Nie odpowiada"
-        case .unknown: "Sprawdzanie"
+        case .online: tr("Responding", "Odpowiada")
+        case .offline: tr("Not responding", "Nie odpowiada")
+        case .unknown: tr("Checking", "Sprawdzanie")
         }
     }
 }
@@ -84,11 +84,11 @@ struct ServiceTile: View {
         .animation(.easeOut(duration: 0.12), value: isHovering)
         .help(service.url?.absoluteString ?? service.address)
         .contextMenu {
-            Button("Otwórz w przeglądarce") { model.open(service) }
-            Button("Kopiuj adres") { model.copyAddress(service) }
+            Button(tr("Open in Browser", "Otwórz w przeglądarce")) { model.open(service) }
+            Button(tr("Copy Address", "Kopiuj adres")) { model.copyAddress(service) }
             Divider()
-            Button("Edytuj…") { model.editor = .edit(service) }
-            Button("Usuń…", role: .destructive) { model.confirmDelete(service) }
+            Button(tr("Edit…", "Edytuj…")) { model.editor = .edit(service) }
+            Button(tr("Delete…", "Usuń…"), role: .destructive) { model.confirmDelete(service) }
         }
     }
 }
@@ -102,7 +102,7 @@ struct AddTile: View {
             VStack(spacing: 14) {
                 Image(systemName: "plus")
                     .font(.system(size: 22, weight: .light))
-                Text("Dodaj")
+                Text(tr("Add", "Dodaj"))
                     .font(.system(size: 14, weight: .medium))
             }
             .foregroundStyle(isHovering ? .primary : .secondary)
@@ -121,7 +121,7 @@ struct AddTile: View {
         .buttonStyle(PressableButtonStyle())
         .onHover { isHovering = $0 }
         .animation(.easeOut(duration: 0.12), value: isHovering)
-        .help("Dodaj usługę")
+        .help(tr("Add service", "Dodaj usługę"))
     }
 }
 

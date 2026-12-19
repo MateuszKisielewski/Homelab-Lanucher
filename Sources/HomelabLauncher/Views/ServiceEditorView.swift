@@ -24,9 +24,9 @@ struct ServiceEditorView: View {
             HStack(spacing: 14) {
                 ServiceIcon(symbol: draft.symbol, color: draft.color, size: 48)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(draft.name.isEmpty ? "Nowa usługa" : draft.name)
+                    Text(draft.name.isEmpty ? tr("New Service", "Nowa usługa") : draft.name)
                         .font(.headline)
-                    Text(draft.url?.absoluteString ?? "Podaj adres IP lub URL")
+                    Text(draft.url?.absoluteString ?? tr("Enter an IP address or URL", "Podaj adres IP lub URL"))
                         .font(.system(size: 12, design: .monospaced))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -38,26 +38,26 @@ struct ServiceEditorView: View {
 
             Form {
                 Section {
-                    TextField("Nazwa", text: $draft.name, prompt: Text("np. Example"))
-                    TextField("Adres", text: $draft.address, prompt: Text("192.168.1.1:1234 lub https://…"))
-                    Picker("Sprawdzanie", selection: $draft.checkMethod) {
+                    TextField(tr("Name", "Nazwa"), text: $draft.name, prompt: Text(tr("e.g. Example", "np. Example")))
+                    TextField(tr("Address", "Adres"), text: $draft.address, prompt: Text(tr("192.168.1.1:1234 or https://…", "192.168.1.1:1234 lub https://…")))
+                    Picker(tr("Check", "Sprawdzanie"), selection: $draft.checkMethod) {
                         ForEach(CheckMethod.allCases) { Text($0.label).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     CategoryField(category: $draft.category, existing: model.store.categories)
                 } footer: {
                     if !draft.address.isEmpty && draft.url == nil {
-                        Text("Nieprawidłowy adres.").foregroundStyle(.red)
+                        Text(tr("Invalid address.", "Nieprawidłowy adres.")).foregroundStyle(.red)
                     } else if draft.checkMethod == .tcp, let host = draft.host, let port = draft.port {
-                        Text("Połączenie TCP z \(host):\(String(port)).")
+                        Text(tr("TCP connection to \(host):\(String(port)).", "Połączenie TCP z \(host):\(String(port))."))
                     }
                 }
 
-                Section("Kolor") {
+                Section(tr("Color", "Kolor")) {
                     ColorPickerRow(selection: $draft.color)
                 }
 
-                Section("Ikona") {
+                Section(tr("Icon", "Ikona")) {
                     SymbolPicker(selection: $draft.symbol, tint: draft.color)
                 }
             }
@@ -67,15 +67,15 @@ struct ServiceEditorView: View {
 
             HStack {
                 if !isNew {
-                    Button("Usuń…", role: .destructive) {
+                    Button(tr("Delete…", "Usuń…"), role: .destructive) {
                         dismiss()
                         model.confirmDelete(draft)
                     }
                 }
                 Spacer()
-                Button("Anuluj", role: .cancel) { dismiss() }
+                Button(tr("Cancel", "Anuluj"), role: .cancel) { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button(isNew ? "Dodaj" : "Zapisz") { save() }
+                Button(isNew ? tr("Add", "Dodaj") : tr("Save", "Zapisz")) { save() }
                     .keyboardShortcut(.defaultAction)
                     .disabled(!draft.isValid)
             }
@@ -88,7 +88,7 @@ struct ServiceEditorView: View {
         draft.name = draft.name.trimmingCharacters(in: .whitespaces)
         draft.address = draft.address.trimmingCharacters(in: .whitespaces)
         draft.category = draft.category.trimmingCharacters(in: .whitespaces)
-        if draft.category.isEmpty { draft.category = "Inne" }
+        if draft.category.isEmpty { draft.category = tr("Other", "Inne") }
 
         if isNew {
             model.store.add(draft)
@@ -103,7 +103,11 @@ private struct CategoryField: View {
     @Binding var category: String
     let existing: [String]
 
-    private static let suggestions = ["Sieć", "Media", "Serwery", "Smart Home", "Narzędzia", "Inne"]
+    private static var suggestions: [String] {
+        Localizer.shared.language == .polish
+            ? ["Sieć", "Media", "Serwery", "Smart Home", "Narzędzia", "Inne"]
+            : ["Network", "Media", "Servers", "Smart Home", "Tools", "Other"]
+    }
 
     private var options: [String] {
         Array(Set(existing + Self.suggestions))
@@ -112,7 +116,7 @@ private struct CategoryField: View {
 
     var body: some View {
         HStack {
-            TextField("Kategoria", text: $category, prompt: Text("np. Sieć"))
+            TextField(tr("Category", "Kategoria"), text: $category, prompt: Text(tr("e.g. Network", "np. Sieć")))
             Menu {
                 ForEach(options, id: \.self) { option in
                     Button(option) { category = option }
@@ -123,7 +127,7 @@ private struct CategoryField: View {
             .menuStyle(.borderlessButton)
             .menuIndicator(.hidden)
             .fixedSize()
-            .help("Wybierz istniejącą kategorię")
+            .help(tr("Choose an existing category", "Wybierz istniejącą kategorię"))
         }
     }
 }
@@ -200,9 +204,9 @@ private struct SymbolPicker: View {
             }
 
             HStack {
-                TextField("Inny symbol", text: $custom, prompt: Text("nazwa z aplikacji SF Symbols"))
+                TextField(tr("Other symbol", "Inny symbol"), text: $custom, prompt: Text(tr("name from the SF Symbols app", "nazwa z aplikacji SF Symbols")))
                     .onSubmit(applyCustom)
-                Button("Użyj", action: applyCustom)
+                Button(tr("Use", "Użyj"), action: applyCustom)
                     .disabled(!isValidSymbol(custom))
             }
         }

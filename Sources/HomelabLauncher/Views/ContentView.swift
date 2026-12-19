@@ -43,7 +43,7 @@ struct ContentView: View {
                 .padding(.vertical, 20)
 
                 if filteredServices.isEmpty && !query.isEmpty {
-                    Text("Brak usług pasujących do „\(query)”")
+                    Text(tr("No services matching “\(query)”", "Brak usług pasujących do „\(query)”"))
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .padding(.bottom, 20)
@@ -66,12 +66,12 @@ struct ContentView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
-                .help("Dodaj usługę (⌘N)")
+                .help(tr("Add service (⌘N)", "Dodaj usługę (⌘N)"))
 
                 SettingsLink {
                     Image(systemName: "gearshape")
                 }
-                .help("Ustawienia (⌘,)")
+                .help(tr("Settings (⌘,)", "Ustawienia (⌘,)"))
             }
         }
         .toolbar(removing: .title)

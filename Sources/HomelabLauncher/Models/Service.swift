@@ -82,8 +82,10 @@ extension Service {
 }
 
 extension Service {
-    static let samples: [Service] = [
-        Service(name: "Example", address: "192.168.1.1:1234", symbol: "server.rack",
-                color: .blue, category: "Inne"),
-    ]
+    static var samples: [Service] {
+        [
+            Service(name: "Example", address: "192.168.1.1:1234", symbol: "server.rack",
+                    color: .blue, category: tr("Other", "Inne")),
+        ]
+    }
 }

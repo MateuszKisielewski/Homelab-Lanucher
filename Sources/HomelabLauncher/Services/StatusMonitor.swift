@@ -12,6 +12,7 @@ enum SettingsKey {
     static let checkTimeout = "checkTimeout"
     static let showMenuBarExtra = "showMenuBarExtra"
     static let appearance = "appearance"
+    static let language = "language"
 }
 
 @MainActor

@@ -20,6 +20,9 @@ if [[ ! -f Resources/AppIcon.icns ]]; then
   ./scripts/make-icns.sh
 fi
 cp Resources/AppIcon.icns "$APP_DIR/Contents/Resources/AppIcon.icns"
+mkdir -p "$APP_DIR/Contents/Resources/en.lproj" "$APP_DIR/Contents/Resources/pl.lproj"
+printf '"NSLocalNetworkUsageDescription" = "Homelab checks whether your services on the local network respond.";\n' > "$APP_DIR/Contents/Resources/en.lproj/InfoPlist.strings"
+printf '"NSLocalNetworkUsageDescription" = "Homelab sprawdza, czy Twoje usługi w sieci lokalnej odpowiadają.";\n' > "$APP_DIR/Contents/Resources/pl.lproj/InfoPlist.strings"
 
 cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -34,13 +37,13 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>${VERSION}</string>
     <key>CFBundleVersion</key><string>1</string>
-    <key>CFBundleDevelopmentRegion</key><string>pl</string>
-    <key>CFBundleLocalizations</key><array><string>pl</string></array>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>pl</string></array>
     <key>LSMinimumSystemVersion</key><string>15.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Homelab sprawdza, czy Twoje usługi w sieci lokalnej odpowiadają.</string>
+    <string>Homelab checks whether your services on the local network respond.</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsLocalNetworking</key><true/>

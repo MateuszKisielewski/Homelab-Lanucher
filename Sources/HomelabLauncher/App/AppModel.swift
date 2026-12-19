@@ -49,11 +49,11 @@ final class AppModel {
 
     func confirmDelete(_ service: Service) {
         let alert = NSAlert()
-        alert.messageText = "Usunąć „\(service.name)”?"
-        alert.informativeText = "Usługa zniknie z launchera. Tej operacji nie można cofnąć."
+        alert.messageText = tr("Delete “\(service.name)”?", "Usunąć „\(service.name)”?")
+        alert.informativeText = tr("The service will be removed from the launcher. This can’t be undone.", "Usługa zniknie z launchera. Tej operacji nie można cofnąć.")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "Usuń").hasDestructiveAction = true
-        alert.addButton(withTitle: "Anuluj")
+        alert.addButton(withTitle: tr("Delete", "Usuń")).hasDestructiveAction = true
+        alert.addButton(withTitle: tr("Cancel", "Anuluj"))
         if alert.runModal() == .alertFirstButtonReturn {
             store.delete(service)
         }
@@ -61,7 +61,7 @@ final class AppModel {
 
     func exportServices() {
         let panel = NSSavePanel()
-        panel.title = "Eksportuj usługi"
+        panel.title = tr("Export Services", "Eksportuj usługi")
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "homelab-services.json"
         panel.canCreateDirectories = true
@@ -70,13 +70,13 @@ final class AppModel {
         do {
             try store.exportData().write(to: url, options: .atomic)
         } catch {
-            showError("Nie udało się wyeksportować usług.", error)
+            showError(tr("Couldn’t export services.", "Nie udało się wyeksportować usług."), error)
         }
     }
 
     func importServices() {
         let panel = NSOpenPanel()
-        panel.title = "Importuj usługi"
+        panel.title = tr("Import Services", "Importuj usługi")
         panel.allowedContentTypes = [.json]
         panel.allowsMultipleSelection = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
@@ -85,16 +85,16 @@ final class AppModel {
         do {
             imported = try ServiceStore.decodeImport(Data(contentsOf: url))
         } catch {
-            showError("Ten plik nie wygląda na eksport z Homelab Launchera.", error)
+            showError(tr("This file doesn’t look like a Homelab Launcher export.", "Ten plik nie wygląda na eksport z Homelab Launchera."), error)
             return
         }
 
         let alert = NSAlert()
-        alert.messageText = "Zaimportować \(imported.count) usług?"
-        alert.informativeText = "„Scal” dopisze nowe usługi i zaktualizuje istniejące. „Zastąp” usunie obecną listę."
-        alert.addButton(withTitle: "Scal")
-        alert.addButton(withTitle: "Zastąp")
-        alert.addButton(withTitle: "Anuluj")
+        alert.messageText = tr("Import \(imported.count) services?", "Zaimportować \(imported.count) usług?")
+        alert.informativeText = tr("“Merge” adds new services and updates existing ones. “Replace” removes the current list.", "„Scal” dopisze nowe usługi i zaktualizuje istniejące. „Zastąp” usunie obecną listę.")
+        alert.addButton(withTitle: tr("Merge", "Scal"))
+        alert.addButton(withTitle: tr("Replace", "Zastąp"))
+        alert.addButton(withTitle: tr("Cancel", "Anuluj"))
         switch alert.runModal() {
         case .alertFirstButtonReturn: store.importServices(imported, replace: false)
         case .alertSecondButtonReturn: store.importServices(imported, replace: true)
@@ -104,11 +104,11 @@ final class AppModel {
 
     func confirmResetToSamples() {
         let alert = NSAlert()
-        alert.messageText = "Przywrócić przykładowe usługi?"
-        alert.informativeText = "Obecna lista zostanie zastąpiona. Najpierw możesz ją wyeksportować."
+        alert.messageText = tr("Restore the example service?", "Przywrócić przykładowe usługi?")
+        alert.informativeText = tr("The current list will be replaced. You can export it first.", "Obecna lista zostanie zastąpiona. Najpierw możesz ją wyeksportować.")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "Przywróć")
-        alert.addButton(withTitle: "Anuluj")
+        alert.addButton(withTitle: tr("Restore", "Przywróć"))
+        alert.addButton(withTitle: tr("Cancel", "Anuluj"))
         if alert.runModal() == .alertFirstButtonReturn {
             store.resetToSamples()
         }
