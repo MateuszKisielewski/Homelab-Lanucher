@@ -6,6 +6,11 @@ It shows your self-hosted services as a grid of tiles. Click a tile to open the 
 
 > The app is available in English (default) and Polish. Change the language in Settings → General → Language.
 
+# app appearance
+
+<img width="1069" height="570" alt="Zrzut ekranu 2026-12-19 o 12 41 44" src="https://github.com/user-attachments/assets/04d2e3d7-ff3a-46db-bf93-2254e11b8ac1" />
+
+
 ## Features
 
 - Grid of service tiles with an icon (SF Symbols), color, name, address and a live status dot.
