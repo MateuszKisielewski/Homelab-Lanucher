@@ -53,7 +53,7 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-codesign --force --sign - "$APP_DIR" >/dev/null
+codesign --force --options runtime --sign - "$APP_DIR" >/dev/null
 touch "$APP_DIR"
 echo "Gotowe: $(pwd)/$APP_DIR"
 
