@@ -6,7 +6,7 @@ It shows your self-hosted services as a grid of tiles. Click a tile to open the 
 
 > The app is available in English (default) and Polish. Change the language in Settings → General → Language.
 
-# app appearance
+## App appearance
 
 <img width="1058" height="557" alt="HomelabLanucher" src="https://github.com/user-attachments/assets/9e306aed-0547-4603-a721-45a7dec6da69" />
 
