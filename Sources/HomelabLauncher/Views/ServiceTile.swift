@@ -43,45 +43,65 @@ struct ServiceTile: View {
     let status: ServiceStatus
 
     @ViewState private var isHovering = false
+    @ViewState private var isDropTarget = false
 
     var body: some View {
-        Button {
-            model.open(service)
-        } label: {
-            VStack(spacing: 0) {
-                ServiceIcon(symbol: service.symbol, color: service.color)
-                    .padding(.bottom, 12)
+        VStack(spacing: 0) {
+            ServiceIcon(symbol: service.symbol, color: service.color)
+                .padding(.bottom, 12)
 
-                Text(service.name)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.primary)
+            Text(service.name)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .padding(.bottom, 5)
+
+            HStack(spacing: 6) {
+                StatusDot(status: status)
+                Text(service.displayHost)
+                    .font(.system(size: 12, design: .monospaced))
+                    .foregroundStyle(.secondary)
                     .lineLimit(1)
-                    .padding(.bottom, 5)
-
-                HStack(spacing: 6) {
-                    StatusDot(status: status)
-                    Text(service.displayHost)
-                        .font(.system(size: 12, design: .monospaced))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
             }
-            .padding(.horizontal, 10)
-            .frame(maxWidth: .infinity)
-            .frame(height: 120)
-            .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(isHovering ? Theme.tileHover : Theme.tile)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(isHovering ? Theme.tileBorderHover : Theme.tileBorder, lineWidth: 1)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
-        .buttonStyle(PressableButtonStyle())
+        .padding(.horizontal, 10)
+        .frame(maxWidth: .infinity)
+        .frame(height: 120)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(isHovering ? Theme.tileHover : Theme.tile)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(isHovering ? Theme.tileBorderHover : Theme.tileBorder, lineWidth: 1)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color.accentColor, lineWidth: 2)
+                .opacity(isDropTarget ? 1 : 0)
+        )
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .onTapGesture { model.open(service) }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { model.open(service) }
         .onHover { isHovering = $0 }
         .animation(.easeOut(duration: 0.12), value: isHovering)
+        .animation(.easeOut(duration: 0.12), value: isDropTarget)
+        .draggable(service.id.uuidString) {
+            ServiceIcon(symbol: service.symbol, color: service.color)
+        }
+        .dropDestination(for: String.self) { items, _ in
+            guard let dragged = items.first.flatMap(UUID.init(uuidString:)),
+                  dragged != service.id,
+                  model.store.services.contains(where: { $0.id == dragged }) else { return false }
+            withAnimation(.easeInOut(duration: 0.25)) {
+                model.store.swap(dragged, service.id)
+            }
+            return true
+        } isTargeted: { targeted in
+            isDropTarget = targeted
+        }
         .help(service.url?.absoluteString ?? service.address)
         .contextMenu {
             Button(tr("Open in Browser", "Otwórz w przeglądarce")) { model.open(service) }

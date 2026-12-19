@@ -44,6 +44,13 @@ final class ServiceStore {
         services.removeAll { $0.id == service.id }
     }
 
+    func swap(_ first: UUID, _ second: UUID) {
+        guard first != second,
+              let a = services.firstIndex(where: { $0.id == first }),
+              let b = services.firstIndex(where: { $0.id == second }) else { return }
+        services.swapAt(a, b)
+    }
+
     func move(from source: IndexSet, to destination: Int) {
         services.move(fromOffsets: source, toOffset: destination)
     }

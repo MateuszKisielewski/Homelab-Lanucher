@@ -14,11 +14,13 @@ It shows your self-hosted services as a grid of tiles. Click a tile to open the 
 
 - Grid of service tiles with an icon (SF Symbols), color, name, address and a live status dot.
 - Search and category filters.
+- Drag a tile onto another one to swap their places.
 - Add, edit and delete services (name, URL/IP with port, icon, color, category, HTTP or TCP check).
 - Availability check every 30 seconds, plus on-demand refresh.
 - Menu bar icon with a quick list of services and their status.
 - Runs in the background: closing the window keeps the app in the menu bar.
 - Light, dark or system theme.
+- English and Polish interface.
 - Local JSON storage with export and import.
 
 ## Installation
