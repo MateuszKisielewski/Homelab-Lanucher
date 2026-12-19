@@ -25,7 +25,13 @@ It shows your self-hosted services as a grid of tiles. Click a tile to open the 
 
 Download `Homelab-1.0.0.dmg` from the root of this repository, open it and drag **HomelabLauncher** onto the **Applications** folder.
 
-The app is signed ad hoc and is not notarized by Apple, so macOS will warn that it cannot verify the developer. The first time, right-click the app and choose Open, or allow it in System Settings → Privacy & Security.
+The app is signed ad hoc and is not notarized by Apple, so the first time you open it macOS will say it cannot verify the developer. To open it anyway:
+
+1. Open HomelabLauncher from Applications and close the warning (choose Done, not Move to Trash).
+2. Go to System Settings → Privacy & Security, scroll down to Security and click **Open Anyway** next to the message about HomelabLauncher.
+3. Confirm with your password or Touch ID, then choose **Open Anyway** again.
+
+You only have to do this once. The **Open Anyway** button appears for about an hour after the first attempt; if it is gone, open the app again.
 
 On first launch the app shows a single example tile (`Example`, `192.168.1.1:1234`). Edit or delete it and add your own services.
 
