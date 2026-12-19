@@ -8,8 +8,7 @@ It shows your self-hosted services as a grid of tiles. Click a tile to open the 
 
 # app appearance
 
-<img width="1069" height="570" alt="Zrzut ekranu 2026-12-19 o 12 41 44" src="https://github.com/user-attachments/assets/04d2e3d7-ff3a-46db-bf93-2254e11b8ac1" />
-
+<img width="1058" height="557" alt="HomelabLanucher" src="https://github.com/user-attachments/assets/9e306aed-0547-4603-a721-45a7dec6da69" />
 
 ## Features
 
