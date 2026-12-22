@@ -48,6 +48,11 @@ struct ServiceEditorView: View {
                 } footer: {
                     if !draft.address.isEmpty && draft.url == nil {
                         Text(tr("Invalid address.", "Nieprawidłowy adres.")).foregroundStyle(.red)
+                    } else if ServiceAddress.removingCredentials(draft.address) != draft.address {
+                        Text(tr(
+                            "The password will be removed from the address, because it would be saved in plain text. Sign in after opening the panel.",
+                            "Hasło zostanie usunięte z adresu, bo byłoby zapisane jawnym tekstem. Zaloguj się po otwarciu panelu."))
+                        .foregroundStyle(.orange)
                     } else if draft.checkMethod == .tcp, let host = draft.host, let port = draft.port {
                         Text(tr("TCP connection to \(host):\(String(port)).", "Połączenie TCP z \(host):\(String(port))."))
                     }
@@ -86,7 +91,7 @@ struct ServiceEditorView: View {
 
     private func save() {
         draft.name = draft.name.trimmingCharacters(in: .whitespaces)
-        draft.address = draft.address.trimmingCharacters(in: .whitespaces)
+        draft.address = ServiceAddress.removingCredentials(draft.address.trimmingCharacters(in: .whitespaces))
         draft.category = draft.category.trimmingCharacters(in: .whitespaces)
         if draft.category.isEmpty { draft.category = tr("Other", "Inne") }
 

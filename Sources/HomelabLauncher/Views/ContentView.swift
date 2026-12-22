@@ -21,8 +21,6 @@ struct ContentView: View {
     }
 
     var body: some View {
-        @Bindable var model = model
-
         VStack(spacing: 0) {
             HStack(spacing: 16) {
                 SearchField(text: $query, isFocused: $searchFocused)
@@ -54,33 +52,6 @@ struct ContentView: View {
             }
         }
         .background(Theme.windowBackground)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Homelab")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.secondary)
-            }
-            ToolbarItemGroup(placement: .primaryAction) {
-                Button {
-                    model.editor = .new
-                } label: {
-                    Image(systemName: "plus")
-                }
-                .help(tr("Add service (⌘N)", "Dodaj usługę (⌘N)"))
-
-                SettingsLink {
-                    Image(systemName: "gearshape")
-                }
-                .help(tr("Settings (⌘,)", "Ustawienia (⌘,)"))
-            }
-        }
-        .toolbar(removing: .title)
-        .onAppear { DockVisibility.mainWindowDidAppear() }
-        .onDisappear { DockVisibility.mainWindowDidDisappear() }
-        .sheet(item: $model.editor) { target in
-            ServiceEditorView(target: target)
-                .environment(model)
-        }
         .onChange(of: model.store.categories) { _, categories in
             if let selected = selectedCategory, !categories.contains(selected) {
                 selectedCategory = nil

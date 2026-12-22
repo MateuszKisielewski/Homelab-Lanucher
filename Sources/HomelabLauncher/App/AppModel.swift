@@ -19,6 +19,7 @@ enum EditorTarget: Identifiable {
 final class AppModel {
     let store = ServiceStore()
     let monitor = StatusMonitor()
+    let browser = BrowserModel()
 
     var editor: EditorTarget?
 
@@ -31,7 +32,36 @@ final class AppModel {
 
     func open(_ service: Service) {
         guard let url = service.url else { return }
-        NSWorkspace.shared.open(url)
+        guard ServiceAddress.isWeb(url) else {
+            openExternalApp(url)
+            return
+        }
+        browser.openTab(
+            url: url, title: service.name,
+            icon: TabIcon(symbol: service.symbol, color: service.color))
+    }
+
+    func openInBrowser(_ service: Service) {
+        guard let url = service.url else { return }
+        if ServiceAddress.isWeb(url) {
+            NSWorkspace.shared.open(url)
+        } else {
+            openExternalApp(url)
+        }
+    }
+
+    private func openExternalApp(_ url: URL) {
+        Task {
+            _ = await ExternalLink.open(url, requestedBy: nil, in: browser.visibleWindow)
+        }
+    }
+
+    func reload() {
+        if browser.selected.isHome {
+            refresh()
+        } else {
+            browser.selected.reload()
+        }
     }
 
     func copyAddress(_ service: Service) {

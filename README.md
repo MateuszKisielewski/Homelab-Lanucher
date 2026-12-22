@@ -2,7 +2,7 @@
 
 A native macOS launcher for your homelab, built with SwiftUI (macOS 15+).
 
-It shows your self-hosted services as a grid of tiles. Click a tile to open the service in your browser. A status dot shows whether the service is responding.
+It shows your self-hosted services as a grid of tiles. Click a tile to open the service's panel in a tab inside the app. A status dot shows whether the service is responding.
 
 > The app is available in English (default) and Polish. Change the language in Settings → General → Language.
 
@@ -13,6 +13,7 @@ It shows your self-hosted services as a grid of tiles. Click a tile to open the 
 ## Features
 
 - Grid of service tiles with an icon (SF Symbols), color, name, address and a live status dot.
+- Built-in browser with a tab bar: panels open in tabs, right in the app.
 - Search and category filters.
 - Drag a tile onto another one to swap their places.
 - Add, edit and delete services (name, URL/IP with port, icon, color, category, HTTP or TCP check).
@@ -61,9 +62,10 @@ Notarization (which removes the macOS warning) requires a paid Apple Developer a
 ```
 Sources/HomelabLauncher/
   App/        HomelabLauncherApp (scenes: window, menu bar, settings, commands), AppModel, DockVisibility
-  Models/     Service, ServiceColor, AppAppearance, Localization
+  Models/     Service, ServiceAddress, ServiceColor, AppAppearance, Localization
+  Browser/    BrowserModel (tabs), BrowserTab (WebKit page), CertificateTrust, LoginStore, DownloadCenter, ExternalLink
   Services/   ServiceStore (JSON storage, export/import), StatusMonitor (HTTP/TCP checks)
-  Views/      ContentView, ServiceTile, SearchAndFilters, ServiceEditorView, MenuBarView,
+  Views/      MainView, TabBar, WebTabView, ContentView (tiles), ServiceTile, SearchAndFilters, ServiceEditorView, MenuBarView,
               SettingsView, PullToRefresh, RouterGlyph, WindowAccessor, Theme, ViewState
 Resources/AppIcon.icns   – app icon (preview: AppIcon-1024.png)
 scripts/build-app.sh     – builds the .app bundle
@@ -85,16 +87,30 @@ Exported files named `homelab-services*.json` are ignored by git, because they c
 
 - `192.168.1.1:1234`: without a scheme, `http://` is assumed.
 - `https://192.168.1.1:1234`: a full URL.
-- The HTTP check treats any HTTP response (including 401/403) as "up" and accepts self-signed certificates, which are common in homelabs.
+- Logins and passwords in an address (`https://user:password@host`) are removed, because the address is stored in plain text. Sign in after opening the panel.
+- `file:`, `javascript:` and `data:` addresses are rejected. Other schemes, such as `ssh://`, open another app only after you confirm.
+- The HTTP check requests only the root path (`/`) of the address. It treats any HTTP response (including 401/403) as "up" and accepts self-signed certificates, which are common in homelabs.
 - The TCP check only opens a connection to the port.
+
+## Tabs
+
+Clicking a tile opens the service in a new tab. A new tab (⌘T) shows the tiles. Links that ask for a new window, and links clicked with ⌘, open in new tabs too. To use your normal browser instead, right-click a tile and choose Open in Browser, or click the compass button in the toolbar.
+
+- **Self-signed certificates:** the app asks before it opens such a page and shows the SHA-256 fingerprint. Your decision is remembered for that address and that certificate; if the certificate changes, the app asks again.
+- **Logins:** cookies are kept between launches, separately from your browser. Clear them, together with trusted certificates, in Settings → Panels.
+- **Closing:** closing the last panel tab brings back the tiles. Pressing ⌘W on the last tiles tab closes the window.
+- **Browser logins (HTTP Basic):** a password typed into the app's own sign-in dialog is kept only in memory, until you quit the app or clear website data.
+- **Messages from pages:** from the second message on, you can tick "Don't show more messages from this page". Reloading the page allows them again.
+- **Other apps:** a page can open another app only after you confirm it. The app then asks at most once until you reload the page.
+- Open tabs are not restored after you quit the app.
 
 ## Refreshing
 
-Services are checked every 30 seconds. To check them right away, scroll up when the list is already at the top: keep pulling on the trackpad, or turn the mouse wheel about 5 notches. You can also press ⌘R.
+Services are checked every 30 seconds. To check them right away, scroll up when the list is already at the top: keep pulling on the trackpad, or turn the mouse wheel about 5 notches. You can also press ⌘R on the tiles tab; on a panel tab ⌘R reloads the page.
 
 ## Running in the background
 
-Closing the window (red button or ⌘W) removes the app from the Dock, but it keeps running in the menu bar and keeps checking your services. Bring the window back with "Open Window" in the menu bar, or by launching the app again. Quit it completely with ⌘Q or "Quit" in the menu bar.
+Closing the window (red button or ⇧⌘W) removes the app from the Dock, but it keeps running in the menu bar and keeps checking your services. Bring the window back with "Open Window" in the menu bar, or by launching the app again. Quit it completely with ⌘Q or "Quit" in the menu bar.
 
 If the menu bar icon is turned off in Settings, the app stays in the Dock so it never becomes unreachable.
 
@@ -114,13 +130,21 @@ A black-and-white router with Wi‑Fi waves, drawn with paths in `scripts/make-i
 
 | Shortcut | Action |
 | --- | --- |
+| ⌘T | New tab with the tiles |
+| ⌘W | Close tab |
+| ⇧⌘T | Reopen closed tab |
+| ⇧⌘W | Close window |
+| ⌃Tab / ⌃⇧Tab | Next / previous tab |
+| ⌘1–⌘8, ⌘9 | Go to tab 1–8, last tab |
+| ⌘[ / ⌘] | Back / forward |
+| ⌘+ / ⌘- / ⌘0 | Zoom in / out / actual size |
 | ⌘N | New service |
 | ⌘F | Search |
-| ⌘R | Check now |
+| ⌘R | Reload the page, or check services on the tiles tab |
 | ⌘, | Settings |
 | ⇧⌘E / ⇧⌘I | Export / import services |
 
-Right-click a tile for: Open, Copy address, Edit, Delete.
+Right-click a tile for: Open, Open in Browser, Copy address, Edit, Delete.
 
 ## License
 

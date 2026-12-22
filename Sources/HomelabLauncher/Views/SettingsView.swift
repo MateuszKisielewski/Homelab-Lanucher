@@ -68,6 +68,12 @@ struct SettingsView: View {
                 .foregroundStyle(.secondary)
             }
 
+            Section(tr("Panels", "Panele")) {
+                LabeledContent(tr("Logins, cookies and trusted certificates", "Logowania, ciasteczka i zaufane certyfikaty")) {
+                    Button(tr("Clear…", "Wyczyść…")) { model.browser.confirmClearWebsiteData() }
+                }
+            }
+
             Section {
                 LabeledContent(tr("Export", "Eksport")) {
                     Button(tr("Export to JSON…", "Eksportuj do JSON…")) { model.exportServices() }

@@ -104,7 +104,8 @@ struct ServiceTile: View {
         }
         .help(service.url?.absoluteString ?? service.address)
         .contextMenu {
-            Button(tr("Open in Browser", "Otwórz w przeglądarce")) { model.open(service) }
+            Button(tr("Open", "Otwórz")) { model.open(service) }
+            Button(tr("Open in Browser", "Otwórz w przeglądarce")) { model.openInBrowser(service) }
             Button(tr("Copy Address", "Kopiuj adres")) { model.copyAddress(service) }
             Divider()
             Button(tr("Edit…", "Edytuj…")) { model.editor = .edit(service) }

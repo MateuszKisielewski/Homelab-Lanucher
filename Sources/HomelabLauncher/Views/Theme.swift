@@ -36,6 +36,7 @@ enum Theme {
     static let tileHover = Color.adaptive(light: NSColor(hex: 0xFAFAFB), dark: NSColor(hex: 0x262626))
     static let tileBorder = Color.adaptive(light: NSColor(white: 0, alpha: 0.09), dark: NSColor(white: 1, alpha: 0.10))
     static let tileBorderHover = Color.adaptive(light: NSColor(white: 0, alpha: 0.16), dark: NSColor(white: 1, alpha: 0.18))
+    static let tabSelected = Color.adaptive(light: NSColor(hex: 0xFFFFFF), dark: NSColor(hex: 0x333333))
     static let field = Color.adaptive(light: NSColor(hex: 0xE8E8EB), dark: NSColor(hex: 0x2A2A2A))
     static let filterSelectedBackground = Color.adaptive(light: NSColor(hex: 0xE1ECFC), dark: NSColor(hex: 0x1E2A3D))
     static let filterSelectedText = Color.adaptive(light: NSColor(hex: 0x2466C8), dark: NSColor(hex: 0x6FA3EF))

@@ -45,7 +45,7 @@ struct Service: Identifiable, Codable, Hashable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = (try? c.decode(UUID.self, forKey: .id)) ?? UUID()
         name = try c.decode(String.self, forKey: .name)
-        address = try c.decode(String.self, forKey: .address)
+        address = ServiceAddress.removingCredentials(try c.decode(String.self, forKey: .address))
         symbol = (try? c.decode(String.self, forKey: .symbol)) ?? "server.rack"
         color = (try? c.decode(ServiceColor.self, forKey: .color)) ?? .blue
         category = (try? c.decode(String.self, forKey: .category)) ?? "Inne"
@@ -59,10 +59,12 @@ struct Service: Identifiable, Codable, Hashable, Sendable {
 
 extension Service {
     var url: URL? {
-        let trimmed = address.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = ServiceAddress.removingCredentials(
+            address.trimmingCharacters(in: .whitespacesAndNewlines))
         guard !trimmed.isEmpty else { return nil }
         let withScheme = trimmed.contains("://") ? trimmed : "http://\(trimmed)"
-        guard let url = URL(string: withScheme), url.host() != nil else { return nil }
+        guard let url = URL(string: withScheme), url.host() != nil,
+              !ServiceAddress.isBlocked(url) else { return nil }
         return url
     }
 

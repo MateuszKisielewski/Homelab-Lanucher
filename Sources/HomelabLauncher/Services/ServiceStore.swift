@@ -88,7 +88,12 @@ final class ServiceStore {
 
     private func load() -> [Service]? {
         guard let data = try? Data(contentsOf: fileURL) else { return nil }
-        return try? Self.decodeImport(data)
+        guard let loaded = try? Self.decodeImport(data) else { return nil }
+        if String(decoding: data, as: UTF8.self).contains("@"),
+           let cleaned = try? Self.encoder.encode(ServicesExport(services: loaded)) {
+            try? cleaned.write(to: fileURL, options: .atomic)
+        }
+        return loaded
     }
 
     private func save() {

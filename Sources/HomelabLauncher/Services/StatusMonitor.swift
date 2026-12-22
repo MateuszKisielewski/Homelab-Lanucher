@@ -79,7 +79,7 @@ enum Reachability {
     static func check(_ service: Service, timeout: TimeInterval) async -> Bool {
         switch service.checkMethod {
         case .http:
-            guard let url = service.url else { return false }
+            guard let url = service.url.flatMap(ServiceAddress.probeURL) else { return false }
             return await http(url, timeout: timeout)
         case .tcp:
             guard let host = service.host, let port = service.port else { return false }

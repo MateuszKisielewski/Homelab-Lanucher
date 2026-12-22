@@ -29,6 +29,7 @@ struct MenuBarView: View {
                     ForEach(model.store.services) { service in
                         MenuRow(service: service, status: model.monitor.status(for: service)) {
                             model.open(service)
+                            showMainWindow()
                         }
                     }
                 }
@@ -41,9 +42,7 @@ struct MenuBarView: View {
 
             VStack(spacing: 0) {
                 MenuActionRow(title: tr("Open Window", "Otwórz okno"), systemImage: "square.grid.2x2") {
-                    dismiss()
-                    openWindow(id: WindowID.main)
-                    NSApp.activate()
+                    showMainWindow()
                 }
                 MenuActionRow(title: tr("Check Now", "Sprawdź teraz"), systemImage: "arrow.clockwise") {
                     model.refresh()
@@ -56,6 +55,12 @@ struct MenuBarView: View {
         }
         .padding(.horizontal, 4)
         .frame(width: panelWidth)
+    }
+
+    private func showMainWindow() {
+        dismiss()
+        openWindow(id: WindowID.main)
+        NSApp.activate()
     }
 
     private var panelWidth: CGFloat {
